@@ -14,7 +14,7 @@ body:
     id: matters
     attributes:
       label: Why it matters
-      description: "What it cost, or can cost, when it happens again. One or two sentences. `yokoten learn` uses it as the check's reason."
+      description: "What it cost, or can cost, when it happens again. One or two sentences."
   - type: textarea
     id: why
     attributes:
@@ -29,4 +29,4 @@ body:
     id: spread
     attributes:
       label: Other places it can happen
-      description: Other projects or paths with the same gap (yokoten).
+      description: Other projects or paths with the same gap.
