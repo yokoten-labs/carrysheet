@@ -1,11 +1,10 @@
-# Written by yokoten init. The owner reviews every change to these paths: the rules
-# the agents work under, their config, the hooks and CI (yokoten's lead-only defaults).
+# The owner reviews every change to these paths: the rules
+# the agents work under, their config, the hooks and CI.
 # Turn on "Require review from Code Owners" in branch protection, or GitHub asks
-# nobody. `yokoten check --pr` makes a change here tier A either way.
+# nobody. A change here is tier A either way.
 
 /AGENTS.md          @coo1white
 /CLAUDE.md          @coo1white
-/yokoten.json       @coo1white
 /.claude/           @coo1white
 /.claude-plugin/    @coo1white
 /.codex/            @coo1white
@@ -16,7 +15,6 @@
 /.grok/             @coo1white
 /.githooks/         @coo1white
 /.github/           @coo1white
-/.yokoten/          @coo1white
 
 # Record 0010 decision 8: the numbers of the line cap are the owner's.
 /scripts/lines.mjs  @coo1white

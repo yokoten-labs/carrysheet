@@ -12,5 +12,4 @@ Added
 A dark mode for the settings page (#42).
 ```
 
-`yokoten changelog` shows what the files add. Before a release,
-`yokoten changelog --write` moves them into `CHANGELOG.md` and deletes them.
+Before a release, move the entries into `CHANGELOG.md` by hand and delete the files.
