@@ -101,7 +101,7 @@ Add the same JSON as for Claude Desktop to `~/.gemini/settings.json` ([Gemini CL
 | Client | See the server | See its log |
 |---|---|---|
 | Claude Code | `/mcp` | Start `claude --debug=mcp`, then read `~/.claude/debug/` |
-| Claude Desktop | **+ > Connectors** | `mcp-server-carrysheet.log` in `~/Library/Logs/Claude` (macOS), or in `Claude\logs` under `%APPDATA%` or `%LOCALAPPDATA%` (Windows) |
+| Claude Desktop | **+ > Connectors** | `mcp-server-carrysheet.log` in `~/Library/Logs/Claude` (macOS), in `~/.config/Claude/logs` (Linux), or in `Claude\logs` under `%APPDATA%` or `%LOCALAPPDATA%` (Windows) |
 | Codex CLI | `/mcp` | Its docs do not say |
 | Cursor | **Customize** in the sidebar | Output panel, **MCP Logs** |
 | VS Code Copilot | **MCP: List Servers** | The same command, then **Show Output** |

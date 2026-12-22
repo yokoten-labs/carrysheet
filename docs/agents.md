@@ -88,7 +88,7 @@ Decided in record 0008 (`docs/records/0008-mcp-tool-list.md`). No toolset is bui
 ### Output size
 
 - Reads return a bounded window by default (200 rows, 50 columns, at most about 10,000 cells), as a compact table, plus `next_cursor` and a hint on how to narrow the request. Pass `next_cursor` back as `cursor` and keep the other limits the same; pages go across a band of rows, then down.
-- Long text is cut, never dropped quietly: a cell's text or formula at most 2,000 characters in `read`, and less when a page holds many cells, so one answer carries at most 200,000 characters of values, and as many again of formulas when it shows both (`mode: both` or `detailed`). The answer then has a `cut` field with the cells cut (up to 20 named, plus the total) and a hint on how to get more: read fewer cells at a time, or get the rest of one cell with `edit` and `dry_run`, setting a free cell to `MID(Sheet1!A1,2001,2000)`.
+- Long text is cut, never dropped quietly: a cell's text or formula at most 2,000 characters in `read`, and less when a page holds many cells. One answer carries at most 200,000 characters of cell text, and as many again of formulas when it shows both (`mode: both` or `detailed`). The answer then has a `cut` field with the cells cut (up to 20 named, plus the total) and a hint on how to get more: read fewer cells at a time, or get the rest of one cell with `edit` and `dry_run`, setting a free cell to `MID(Sheet1!A1,2001,2000)`.
 - `response_format` of `read`: `concise` (default) or `detailed`. Concise matters for local models with 4k–8k context.
 - The same data goes in the text content and in `structuredContent` (Cursor drops structured-only results). No tool declares an `outputSchema`; one may be added only where structured output always comes back.
 - Not built: bulk reads set `_meta["anthropic/maxResultSizeChars"]`. For a whole sheet, `convert` writes a csv file and returns its path.
@@ -105,11 +105,11 @@ Decided in record 0008 (`docs/records/0008-mcp-tool-list.md`). No toolset is bui
 - **Folder confinement.** `--root` (default: the current folder). Paths are checked as text first, before any file is touched: network paths (`\\host\share`, WebDAV) other than the root's own share, device paths (`\\.\`, `\\?\GLOBALROOT`), other drives, reserved names (`NUL`, `COM1`) and `..` above the root are refused at once, so a path can never make Windows send credentials to another machine. Then links and junctions are followed one by one, each checked again. A refusal is `outside_root`.
 - Without `--root`, a drive root, `/` or the home folder is too wide: the server refuses to start and asks for `--root`. An explicit `--root /` starts with a warning in the log.
 - **Read-only mode.** `--read-only` hides every tool that changes files or is not marked read-only, and refuses them by name, whatever `--toolsets` and `--tools` say. It is set in the server's own arguments, not an env variable, because several clients strip env.
-- **Never overwrite by default.** `edit` writes to the original only with `overwrite: true`; otherwise to `name-edited` with the same extension beside it, and never over an existing one. An .xls, .xlsb, .ods, .xltx or .xltm file needs an `output`, because those formats are not written. Saves are atomic (temp file in the same folder, then replace).
+- **Never overwrite by default.** `edit` writes to the original only with `overwrite: true`; otherwise to `name-edited` with the same extension beside it, and never over an existing one. An .xls, .xlsb, .ods, .xltx or .xltm file needs an `output`, because those formats are not written. An .xls, .xlsb or .ods file always needs `confirm_loss` too, because its import skips some content. Saves are atomic (temp file in the same folder, then replace).
 - **Snapshots** before every change, to make `undo` cheap, are not built.
 - **Confirmation**, in two separate kinds, so agreeing to delete rows never also agrees to drop macros:
   - `confirm: true` (`--confirm`) for destructive edits: deleting sheets, rows or columns, and overwriting a file.
-  - `confirm_loss: true` (`--confirm-loss`) for a save that would lose content (macros, charts…). `dry_run` lists that content in `save.lost`, and other file parts in `save.dropped_parts`.
+  - `confirm_loss: true` (`--confirm-loss`) for a save that would lose content (macros, charts…). `dry_run` lists that content in `save.lost`. An xlsx or xlsm save also names the file parts it drops, at most 20, in `save.dropped_parts`; a csv save does not.
   - `--yes` gives both on the command line. Nobody is ever asked, at a terminal or not. Not built: `_meta["anthropic/requiresUserInteraction"]` in MCP, where supported.
   - Without the right one the call fails with `confirmation_required` (exit 1), and the fix says to call again with the same arguments and it set. `dry_run` never needs either.
 - **Dangerous formulas** (such as WEBSERVICE, external links, DDE and HYPERLINK) are refused when written by an agent. The check reads GridCraft's parse tree of the formula, the tree the kernel stores, in any letter case. A formula that does not parse is refused too, with a fix that says to correct it.
@@ -141,7 +141,7 @@ The CLI and MCP server have three tiers of platforms. Linux matters because clou
 
 - A native exe, launched by absolute path with an args array. No shell, no `cmd /c`, no npx.
 - Unicode and CJK paths, spaces, `\` and `/` all work.
-- MSIX-hosted clients lose user PATH and virtualize AppData: the docs must show absolute-path configs for them (not written yet).
+- MSIX-hosted clients lose user PATH and virtualize AppData: [mcp-setup.md](mcp-setup.md) uses absolute paths for this reason.
 
 ## Installing into clients
 

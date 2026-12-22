@@ -21,7 +21,7 @@ carrysheet-cli read book.xlsx 'Sheet1!A1:D20'
 carrysheet-cli edit book.xlsx --ops '[{"op":"set_value","target":"A1","value":3}]' --dry-run
 ```
 
-`edit` writes a new file beside the original; `--dry-run` only lists the changes. For an `.xls`, `.xlsb`, `.ods`, `.xltx` or `.xltm` file, name an `.xlsx` file with `--output`. Run `carrysheet-cli --help` for every command, and add `--json` for output that scripts and agents can parse.
+`edit` writes a new file beside the original; `--dry-run` only lists the changes. For an `.xls`, `.xlsb`, `.ods`, `.xltx` or `.xltm` file, name an `.xlsx` file with `--output`. Opening `.xls`, `.xlsb` and `.ods` files skips some content, so saving them also needs `--confirm-loss`. Run `carrysheet-cli --help` for every command, and add `--json` for output that scripts and agents can parse.
 
 To use Carrysheet from an AI client such as Claude Code or Cursor, see [Connect an AI client](docs/mcp-setup.md).
 
@@ -73,7 +73,7 @@ node scripts/lines.mjs
 
 `node scripts/lines.mjs` checks the 5,000-line cap. It takes no options.
 
-CI runs the same cargo commands on Linux, Windows and macOS, plus the line cap, the vendor check, `cargo deny check`, the wasm and Windows builds, a build on the minimum Rust version, and a scan of the release binary for build-machine paths. The workflow is `.github/workflows/ci.yml`.
+CI runs the same cargo commands on Linux, Windows and macOS, plus the line cap, the vendor check and `cargo deny check`. It also runs the wasm and Windows builds, a check on the minimum Rust version, and a scan of the release binary for build-machine paths. The workflow is `.github/workflows/ci.yml`.
 
 ## Contributing and security
 
