@@ -23,6 +23,8 @@ carrysheet-cli edit book.xlsx --ops '[{"op":"set_value","target":"A1","value":3}
 
 `edit` writes a new file beside the original; `--dry-run` only lists the changes. For an `.xls`, `.xlsb`, `.ods`, `.xltx` or `.xltm` file, name an `.xlsx` file with `--output`. Run `carrysheet-cli --help` for every command, and add `--json` for output that scripts and agents can parse.
 
+To use Carrysheet from an AI client such as Claude Code or Cursor, see [Connect an AI client](docs/mcp-setup.md).
+
 ## What it does
 
 Carrysheet is two crates: the library `carrysheet` (`crates/`), which takes bytes and gives back bytes, and the program `carrysheet-cli` (`apps/`), which reads and writes the files. Both stand on the vendored [GridCraft](vendor/gridcraft) kernel, which reads and writes the file formats. Every file is treated as hostile: no crashes, limits on size, memory and time (10 seconds per command by default), and an error that says what happened, why, and how to fix it.
