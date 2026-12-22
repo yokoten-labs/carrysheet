@@ -422,3 +422,17 @@ fn one_time_budget_covers_the_whole_command() {
     run_within(&kernel, command, &args, Some(60.0)).unwrap();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn work_runs_out_and_stays_out() {
+    // The work counter that Carrysheet's patch adds to GridCraft (`core/src/limits.rs`).
+    use gridcraft_engine::core::limits::{Exceeded, Limits, charge, exceeded, set};
+    set(Limits { work: 10, ..Limits::UNLIMITED });
+    assert!(charge(6));
+    assert!(!charge(6));
+    assert_eq!(exceeded(), Some(Exceeded::Work));
+    assert!(!charge(0));
+    set(Limits::UNLIMITED);
+    assert_eq!(exceeded(), None);
+    assert!(charge(u64::MAX));
+}

@@ -12,10 +12,10 @@ index d5adbc0..121225a 100644
  
 diff --git b/crates/base/core/src/limits.rs b/crates/base/core/src/limits.rs
 new file mode 100644
-index 0000000..c9d0a03
+index 0000000..89b9cbb
 --- /dev/null
 +++ b/crates/base/core/src/limits.rs
-@@ -0,0 +1,183 @@
+@@ -0,0 +1,166 @@
 +//! Limits on the work and memory of one call, set by the program that embeds GridCraft
 +//! (Carrysheet patch, see the vendor README).
 +//!
@@ -181,21 +181,4 @@ index 0000000..c9d0a03
 +/// Units of work counted since [`set`].
 +pub fn used() -> u64 {
 +    STATE.with(|s| s.borrow().used)
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn work_runs_out_and_stays_out() {
-+        set(Limits { work: 10, ..Limits::UNLIMITED });
-+        assert!(charge(6));
-+        assert!(!charge(6));
-+        assert_eq!(exceeded(), Some(Exceeded::Work));
-+        assert!(!charge(0));
-+        set(Limits::UNLIMITED);
-+        assert_eq!(exceeded(), None);
-+        assert!(charge(u64::MAX));
-+    }
 +}

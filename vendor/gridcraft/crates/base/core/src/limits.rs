@@ -164,20 +164,3 @@ pub fn exceeded() -> Option<Exceeded> {
 pub fn used() -> u64 {
     STATE.with(|s| s.borrow().used)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn work_runs_out_and_stays_out() {
-        set(Limits { work: 10, ..Limits::UNLIMITED });
-        assert!(charge(6));
-        assert!(!charge(6));
-        assert_eq!(exceeded(), Some(Exceeded::Work));
-        assert!(!charge(0));
-        set(Limits::UNLIMITED);
-        assert_eq!(exceeded(), None);
-        assert!(charge(u64::MAX));
-    }
-}
