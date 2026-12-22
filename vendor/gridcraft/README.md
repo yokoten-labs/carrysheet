@@ -126,7 +126,7 @@ node --test scripts/tests/vendor.test.mjs # the script's own tests, no network
 `verify` fetches the one commit into a temporary folder and needs git and the network. Exit 0 is
 a match. Exit 1 lists every file that differs, with the reason, and says how to fix it.
 
-Today: 7 patch files, 981 added lines. `manifests.patch` holds every `Cargo.toml`; the others
+Today: 7 patch files, 964 added lines. `manifests.patch` holds every `Cargo.toml`; the others
 hold one crate each (`base-core`, `base-functions`, `book-calc`, `book-model`, `engine`, `xlsx`).
 
 To change the vendored code, edit the folder, then make the patch for that crate again. Use
