@@ -21,7 +21,7 @@ carrysheet-cli read book.xlsx 'Sheet1!A1:D20'
 carrysheet-cli edit book.xlsx --ops '[{"op":"set_value","target":"A1","value":3}]' --dry-run
 ```
 
-`edit` writes a new file beside the original; `--dry-run` only lists the changes. For an `.xls`, `.xlsb`, `.ods`, `.xltx` or `.xltm` file, name an `.xlsx` file with `--output`. Opening `.xls`, `.xlsb` and `.ods` files skips some content, so saving them also needs `--confirm-loss`. Run `carrysheet-cli --help` for every command, and add `--json` for output that scripts and agents can parse.
+`edit` writes a new file beside the original; `--dry-run` only lists the changes. For an `.xls`, `.xlsb`, `.ods`, `.xltx` or `.xltm` file, name an `.xlsx` file with `--output`. To keep the macros of an `.xltm` file, name an `.xlsm` file. Opening `.xls`, `.xlsb` and `.ods` files skips some content, so saving them also needs `--confirm-loss`. Run `carrysheet-cli --help` for every command, and add `--json` for output that scripts and agents can parse.
 
 To use Carrysheet from an AI client such as Claude Code or Cursor, see [Connect an AI client](docs/mcp-setup.md).
 
