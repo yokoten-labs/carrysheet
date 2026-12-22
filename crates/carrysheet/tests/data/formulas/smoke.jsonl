@@ -1,0 +1,1 @@
+{"id":"smoke-1","cells":{"A1":"2","A2":"3"},"formula":"=A1+A2*2","expect":8,"source":"ECMA-376 Part 1, 18.17.2.2 (operator precedence)"}
