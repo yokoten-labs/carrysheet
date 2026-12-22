@@ -144,5 +144,5 @@ The CLI and MCP server follow `docs/agents.md`. In short: `--json` everywhere wi
 ### Commits and PRs
 
 - Commit with `TZ=UTC git commit`, messages in English, one logical change each, ending with:
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (or your own agent and model; this is our AI provenance record).
+  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>` (or your own agent and model; this is our AI provenance record).
 - PRs are drafts until the owner reviews them. PR descriptions end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)` when written by Claude.

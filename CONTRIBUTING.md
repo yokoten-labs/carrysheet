@@ -36,4 +36,4 @@ AI-assisted changes are welcome. Review what the tool wrote before you send it, 
 Co-Authored-By: <agent and model> <noreply address>
 ```
 
-For example: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. This is our record of where code came from.
+For example: `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. This is our record of where code came from.
