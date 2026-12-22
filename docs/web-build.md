@@ -1,6 +1,6 @@
 # Building for the browser
 
-The web converter and the web trial run our libraries in the browser as
+The planned web converter and web trial will run our libraries in the browser as
 WebAssembly (target `wasm32-unknown-unknown`).
 
 ## What builds
